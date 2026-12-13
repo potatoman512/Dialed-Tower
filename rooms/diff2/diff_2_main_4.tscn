@@ -1,0 +1,30 @@
+[gd_scene format=4 uid="uid://ca5yrputf73yd"]
+
+[ext_resource type="Script" uid="uid://cuv06jyraeu0j" path="res://roomproperties.gd" id="1_1e3t5"]
+[ext_resource type="PackedScene" uid="uid://bnrx6f64k1lsx" path="res://bricktiles.tscn" id="2_ddetb"]
+[ext_resource type="PackedScene" uid="uid://bgnwmo5j1nbww" path="res://backbricktiles.tscn" id="3_u2hga"]
+[ext_resource type="PackedScene" uid="uid://clk8ny47e3due" path="res://spike.tscn" id="4_e5yub"]
+
+[node name="diff1-start1" type="Node2D" unique_id=1829890077]
+script = ExtResource("1_1e3t5")
+enter_pos = Vector2(0, 256)
+exit_pos = Vector2(0, -384)
+metadata/_edit_horizontal_guides_ = [-424.0]
+
+[node name="tiles" parent="." unique_id=1356727491 instance=ExtResource("2_ddetb")]
+tile_map_data = PackedByteArray("AAD8//r/AAAAAAAAAAD8//v/AAACAAAAAAD8/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD9//r/AAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD9/wMAAAAAAAAAAAACAPr/AAAAAAAAAAACAPv/AAACAAAAAAACAPz/AAAAAAAAAAADAPr/AAAAAAAAAAADAPv/AAAAAAAAAAADAPz/AAAAAAAAAAADAAMAAAAAAAAAAAD8//z/AAAAAAAAAAD8//3/AAAAAAAAAAD9/wIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAAAAAAAAAD9//3/AAAAAAAAAAACAP3/AAADAAAAAAADAP3/AAAAAAAAAAD8//7/AAAAAAAAAAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9//7/AAABAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAABAAAAAAACAAEAAAAAAAAAAAACAAMAAAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAABAAAAAAA=")
+
+[node name="tiles2" parent="." unique_id=1748078532 instance=ExtResource("3_u2hga")]
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAAAAP3/AAAAAAAAAAAAAP7/AAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAA=")
+
+[node name="spike" parent="." unique_id=1060600472 instance=ExtResource("4_e5yub")]
+position = Vector2(96, 32)
+rotation = -1.5707964
+
+[node name="spike3" parent="." unique_id=2045547354 instance=ExtResource("4_e5yub")]
+position = Vector2(96, -32)
+rotation = -1.5707964
+
+[node name="spike2" parent="." unique_id=992813339 instance=ExtResource("4_e5yub")]
+position = Vector2(96, -96)
+rotation = -1.5707964

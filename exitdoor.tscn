@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://2ev03u7kj2ec"]
+
+[ext_resource type="Script" uid="uid://bd5o38mv00ieh" path="res://exitdoor.gd" id="1_758fj"]
+[ext_resource type="Texture2D" uid="uid://cr5xswe0kn6va" path="res://doorclosed.png" id="2_8roa1"]
+[ext_resource type="Texture2D" uid="uid://cpnnv0538y8cf" path="res://dooropen.png" id="3_fwpou"]
+[ext_resource type="AudioStream" uid="uid://cqjxs5xu075ah" path="res://doorshut.wav" id="4_62m3q"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wgvid"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8roa1")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fwpou")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wgvid"]
+size = Vector2(16, 64)
+
+[node name="exitdoor" type="Node2D" unique_id=1046591855]
+script = ExtResource("1_758fj")
+
+[node name="doorsprite" type="AnimatedSprite2D" parent="." unique_id=915274026]
+z_index = -5
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_wgvid")
+animation = &"open"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1187951199]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1719258590]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_wgvid")
+
+[node name="shutsfx" type="AudioStreamPlayer" parent="." unique_id=1927406890]
+stream = ExtResource("4_62m3q")

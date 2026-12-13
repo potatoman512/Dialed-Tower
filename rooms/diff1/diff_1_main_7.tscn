@@ -1,0 +1,18 @@
+[gd_scene format=4 uid="uid://cau1ucukdtige"]
+
+[ext_resource type="Script" uid="uid://cuv06jyraeu0j" path="res://roomproperties.gd" id="1_321eg"]
+[ext_resource type="PackedScene" uid="uid://bnrx6f64k1lsx" path="res://bricktiles.tscn" id="2_wabb6"]
+[ext_resource type="PackedScene" uid="uid://bgnwmo5j1nbww" path="res://backbricktiles.tscn" id="3_sbdkt"]
+
+[node name="diff1-start1" type="Node2D" unique_id=1829890077]
+script = ExtResource("1_321eg")
+side = 4
+enter = 4
+enter_pos = Vector2(256, 0)
+exit_pos = Vector2(-256, 0)
+
+[node name="tiles" parent="." unique_id=1356727491 instance=ExtResource("2_wabb6")]
+tile_map_data = PackedByteArray("AAD8/wIAAAABAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wIAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAACAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAD8//z/AAABAAAAAAD8//3/AAAAAAAAAAD9//z/AAAAAAAAAAD9//3/AAABAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAABAPz/AAAAAAAAAAABAP3/AAAAAAAAAAACAPz/AAAAAAAAAAACAP3/AAAAAAAAAAADAPz/AAABAAAAAAADAP3/AAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAACAAAAAAAAAAIAAAABAAAAAAAAAAMAAAACAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wAAAAABAAAAAAD9/wEAAAAAAAAAAAAAAP7/AAACAAAAAAAAAP//AAAAAAAAAAABAP7/AAABAAAAAAABAP//AAACAAAAAAA=")
+
+[node name="tiles2" parent="." unique_id=1640041801 instance=ExtResource("3_sbdkt")]
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAA=")

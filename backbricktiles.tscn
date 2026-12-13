@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bgnwmo5j1nbww"]
+
+[ext_resource type="Texture2D" uid="uid://bjls7jcb6s5kn" path="res://backingbrick.png" id="1_rl7ti"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y4glr"]
+texture = ExtResource("1_rl7ti")
+texture_region_size = Vector2i(270, 270)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_y4glr"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_y4glr")
+
+[node name="tiles" type="TileMapLayer" unique_id=1356727491]
+z_index = -10
+scale = Vector2(0.5, 0.5)
+tile_set = SubResource("TileSet_y4glr")

@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://bea10n8t4ydel"]
+
+[ext_resource type="Script" uid="uid://ckkyixqobjlen" path="res://camera.gd" id="1_wd3ws"]
+[ext_resource type="FontFile" uid="uid://pld04sovwgow" path="res://Comic Sans MS.ttf" id="2_dgmes"]
+[ext_resource type="PackedScene" uid="uid://d2nvvjni00802" path="res://player.tscn" id="2_qn07e"]
+[ext_resource type="Texture2D" uid="uid://b52ejsnmwww7w" path="res://dial.png" id="3_36s4f"]
+[ext_resource type="Texture2D" uid="uid://qhlsa0hvnnmp" path="res://dialknobs.png" id="4_36s4f"]
+[ext_resource type="AudioStream" uid="uid://uq3788k2fcev" path="res://click.wav" id="5_v5cjn"]
+[ext_resource type="Script" uid="uid://7h34oivcrgyo" path="res://floorgenerator.gd" id="7_2jbdd"]
+[ext_resource type="AudioStream" uid="uid://c80ctgkf1cu5s" path="res://tower 2.wav" id="8_ce06e"]
+[ext_resource type="Texture2D" uid="uid://clqs6p1sh5ev8" path="res://rain.png" id="9_2jbdd"]
+
+[sub_resource type="GDScript" id="GDScript_v5cjn"]
+script/source = "extends ColorRect
+
+@onready var label: Label = $Lives
+@onready var music: AudioStreamPlayer = $\"../../music\"
+
+var timer = 0
+var finishintro = false
+var dead = false
+var deadgoal = Vector2.ZERO
+var endlevel = false
+
+func _ready():
+	globals.paused = true
+	globals.die.connect(dietransition)
+	music.volume_linear = 0.1
+
+func _process(delta):
+	label.position = lerp(label.position,Vector2(120,0),0.2)
+	label.text = str(\"Lives Left: \",globals.lives)
+	if dead:
+		position = lerp(position,deadgoal,0.1)
+	else:
+		timer += delta
+		if timer >= 6 && !finishintro:
+			position.y -= pow(timer - 6,4)
+			if !music.playing:
+				music.play()
+		if timer >= 7.5 && !finishintro:
+			globals.paused = false
+		if timer >= 8.5 && !finishintro:
+			finishintro = true
+	if music.playing:
+		if dead:
+			music.pitch_scale = lerp(music.pitch_scale,0.7,0.1)
+		else:
+			music.pitch_scale = lerp(music.pitch_scale,1.0,0.1)
+		if endlevel:
+			music.volume_linear = lerp(music.volume_linear,0.0,0.035)
+		else:
+			music.volume_linear = lerp(music.volume_linear,0.5,0.05)
+
+func dietransition():
+	label.visible = true
+	await get_tree().create_timer(1.0).timeout
+	position = Vector2(-1250,-312)
+	deadgoal = Vector2(-416,-312)
+	dead = true
+	await get_tree().create_timer(1.0).timeout
+	globals.lives -= 1
+	label.position.y += 10
+	if globals.lives != 0:
+		await get_tree().create_timer(1.0).timeout
+		deadgoal = Vector2(425,-312)
+		await get_tree().create_timer(0.5).timeout
+		label.visible = false
+		dead = false
+	else:
+		pass
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_wgvid"]
+font = ExtResource("2_dgmes")
+font_size = 60
+
+[sub_resource type="GDScript" id="GDScript_wgvid"]
+resource_name = "floortext"
+script/source = "extends Label
+
+func _ready():
+	text = str(\"Current Floor: \", globals.currentfloor)
+
+var timer = 0
+
+func _process(delta):
+	timer += delta
+	if timer >= 0.5 && timer < 6:
+		position = lerp(position,Vector2(-300,-150),0.05)
+	if timer >= 6:
+		position.y -= pow(timer - 6,4)
+"
+
+[sub_resource type="GDScript" id="GDScript_dgmes"]
+resource_name = "dial"
+script/source = "extends Sprite2D
+
+@onready var knobs: Sprite2D = $Dialknobs
+@onready var label: Label = $\"../Label2\"
+@onready var ticksfx: AudioStreamPlayer = $ticksfx
+
+var timer = 0
+
+func _ready():
+	rotation = deg_to_rad(-130)
+
+var angles = [-115, -90, -67,-45,-23,0,23,45,67,90,115,180]
+
+var nexttick = 0
+
+
+func _process(delta):
+	timer += delta
+	if timer >= 2  && timer < 6:
+		position = lerp(position,Vector2(0,0),0.05)
+	if timer >= 3.5 && timer <= 5.5:
+		rotation = lerp(rotation,deg_to_rad(angles[globals.floordiff-1]), min(pow((timer - 3.5)/2,5),20))
+		if rad_to_deg(rotation) >= angles[nexttick]-1:
+			nexttick += 1
+			ticksfx.play()
+			ticksfx.pitch_scale -= 0.08
+	if timer >= 6:
+		position.y -= pow(timer - 6,4)
+	knobs.global_rotation = 0
+	label.position = position + Vector2(-300, -450)
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_36s4f"]
+font = ExtResource("2_dgmes")
+font_size = 60
+
+[node name="floor" type="Node2D" unique_id=140034468]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2082788729 node_paths=PackedStringArray("target")]
+script = ExtResource("1_wd3ws")
+target = NodePath("../Player")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Camera2D" unique_id=1309021922]
+z_index = -25
+position = Vector2(256, -768)
+amount = 2000
+texture = ExtResource("9_2jbdd")
+lifetime = 1.7
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(900, 0)
+gravity = Vector2(-300, 980)
+angle_min = 346.3
+angle_max = 346.3
+color = Color(0.2736, 0.43662006, 0.57, 1)
+
+[node name="bg" type="ColorRect" parent="Camera2D" unique_id=2053778615]
+z_index = -100
+offset_left = -416.0
+offset_top = -312.0
+offset_right = 416.0
+offset_bottom = 312.0
+color = Color(0.015324599, 4.4310373e-06, 0.118979536, 1)
+
+[node name="fg" type="ColorRect" parent="Camera2D" unique_id=2047972127]
+z_index = 20
+offset_left = -416.0
+offset_top = -312.0
+offset_right = 416.0
+offset_bottom = 312.0
+pivot_offset = Vector2(416, 312)
+color = Color(0, 0, 0, 1)
+script = SubResource("GDScript_v5cjn")
+
+[node name="Lives" type="Label" parent="Camera2D/fg" unique_id=1208329223]
+visible = false
+z_index = 21
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -312.0
+offset_right = 304.0
+offset_bottom = 288.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Lives Left: 3"
+label_settings = SubResource("LabelSettings_wgvid")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Camera2D" unique_id=653138211]
+z_index = 21
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 312.0
+offset_right = 300.0
+offset_bottom = 912.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Floor
+"
+label_settings = SubResource("LabelSettings_wgvid")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_wgvid")
+
+[node name="Treasure" type="Label" parent="Camera2D" unique_id=1689073509]
+z_index = 21
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -392.0
+offset_top = 250.0
+offset_right = 208.0
+offset_bottom = 522.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Floor
+"
+label_settings = SubResource("LabelSettings_wgvid")
+vertical_alignment = 1
+
+[node name="Dial" type="Sprite2D" parent="Camera2D" unique_id=967284810]
+z_index = 21
+position = Vector2(0, -448)
+texture = ExtResource("3_36s4f")
+script = SubResource("GDScript_dgmes")
+
+[node name="Dialknobs" type="Sprite2D" parent="Camera2D/Dial" unique_id=740887517]
+texture = ExtResource("4_36s4f")
+
+[node name="ticksfx" type="AudioStreamPlayer" parent="Camera2D/Dial" unique_id=2040656087]
+stream = ExtResource("5_v5cjn")
+
+[node name="Label2" type="Label" parent="Camera2D" unique_id=1905736050]
+z_index = 21
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -888.0
+offset_right = 300.0
+offset_bottom = -288.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Difficulty:
+"
+label_settings = SubResource("LabelSettings_36s4f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" parent="." unique_id=513374826 instance=ExtResource("2_qn07e")]
+
+[node name="floorgenerator" type="Node2D" parent="." unique_id=1980350498]
+script = ExtResource("7_2jbdd")
+
+[node name="RayCast2D" type="RayCast2D" parent="floorgenerator" unique_id=1627256360]
+exclude_parent = false
+target_position = Vector2(0, -1024)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=928558937]
+stream = ExtResource("8_ce06e")
