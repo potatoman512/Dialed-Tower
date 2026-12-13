@@ -21,6 +21,7 @@ var finishintro = false
 var dead = false
 var deadgoal = Vector2.ZERO
 var endlevel = false
+var fadelives = false
 
 func _ready():
 	globals.paused = true
@@ -30,6 +31,8 @@ func _ready():
 func _process(delta):
 	label.position = lerp(label.position,Vector2(120,0),0.2)
 	label.text = str(\"Lives Left: \",globals.lives)
+	if fadelives:
+		label.modulate.a -= delta
 	if dead:
 		position = lerp(position,deadgoal,0.1)
 	else:
@@ -68,7 +71,12 @@ func dietransition():
 		label.visible = false
 		dead = false
 	else:
-		pass
+		await get_tree().create_timer(1.0).timeout
+		endlevel = true
+		fadelives = true
+		var loadscene = preload(\"res://gameover.tscn\")
+		await get_tree().create_timer(2.0).timeout
+		get_tree().change_scene_to_packed(loadscene)
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_wgvid"]
@@ -80,7 +88,7 @@ resource_name = "floortext"
 script/source = "extends Label
 
 func _ready():
-	text = str(\"Current Floor: \", globals.currentfloor)
+	text = str(\"Floor \", globals.currentfloor)
 
 var timer = 0
 
@@ -91,6 +99,11 @@ func _process(delta):
 	if timer >= 6:
 		position.y -= pow(timer - 6,4)
 "
+
+[sub_resource type="LabelSettings" id="LabelSettings_2jbdd"]
+font = ExtResource("2_dgmes")
+font_size = 60
+font_color = Color(0.96250004, 1, 0.25, 1)
 
 [sub_resource type="GDScript" id="GDScript_dgmes"]
 resource_name = "dial"
@@ -223,7 +236,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Floor
 "
-label_settings = SubResource("LabelSettings_wgvid")
+label_settings = SubResource("LabelSettings_2jbdd")
 vertical_alignment = 1
 
 [node name="Dial" type="Sprite2D" parent="Camera2D" unique_id=967284810]

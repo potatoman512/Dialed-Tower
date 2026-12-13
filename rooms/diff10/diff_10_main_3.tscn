@@ -1,0 +1,64 @@
+[gd_scene format=4 uid="uid://bojop62v1p7hi"]
+
+[ext_resource type="Script" uid="uid://cuv06jyraeu0j" path="res://roomproperties.gd" id="1_ql36g"]
+[ext_resource type="PackedScene" uid="uid://bnrx6f64k1lsx" path="res://bricktiles.tscn" id="2_ooroc"]
+[ext_resource type="PackedScene" uid="uid://bgnwmo5j1nbww" path="res://backbricktiles.tscn" id="3_fg7pm"]
+[ext_resource type="PackedScene" uid="uid://clk8ny47e3due" path="res://spike.tscn" id="4_1iu33"]
+
+[node name="diff1-start1" type="Node2D" unique_id=1829890077]
+script = ExtResource("1_ql36g")
+enter_pos = Vector2(0, 512)
+exit_pos = Vector2(0, -384)
+metadata/_edit_horizontal_guides_ = [-424.0]
+
+[node name="tiles" parent="." unique_id=1356727491 instance=ExtResource("2_ooroc")]
+tile_map_data = PackedByteArray("AAAEAPv/AAAAAAAAAAD7//v/AAADAAAAAAD6//v/AAAAAAAAAAD6//z/AAACAAAAAAD6//3/AAADAAAAAAD6//7/AAAAAAAAAAD6////AAAAAAAAAAD6/wAAAAAAAAAAAAD6/wEAAAAAAAAAAAD6/wIAAAACAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAACAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD6/wUAAAAAAAAAAAD7/wUAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAACAAAAAAAEAPz/AAAAAAAAAAAEAAMAAAAAAAAAAAAFAPv/AAAAAAAAAAAFAPz/AAAAAAAAAAAFAAMAAAAAAAAAAAD6//r/AAACAAAAAAD7//r/AAAAAAAAAAAEAPr/AAADAAAAAAAFAPr/AAAAAAAAAAAEAP3/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAABAAAAAAAEAAEAAAADAAAAAAAEAAIAAAABAAAAAAAFAP3/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//AAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAABAAAAAAAFAAIAAAAAAAAAAAADAP7/AAACAAAAAAADAP//AAACAAAAAAADAAAAAAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAACAAAAAAACAAAAAAACAAAAAAACAPz/AAAAAAAAAAACAP3/AAAAAAAAAAADAPz/AAACAAAAAAADAP3/AAACAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD///7/AAAAAAAAAAD/////AAADAAAAAAD8//r/AAAAAAAAAAD8//v/AAABAAAAAAD9//r/AAAAAAAAAAD9//v/AAAAAAAAAAD+//r/AAABAAAAAAD+//v/AAAAAAAAAAD///r/AAAAAAAAAAD///v/AAACAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAACAAAAAAD6/wYAAAADAAAAAAD6/wcAAAAAAAAAAAD7/wYAAAAAAAAAAAD7/wcAAAAAAAAAAAAEAAYAAAACAAAAAAAEAAcAAAABAAAAAAAFAAYAAAACAAAAAAAFAAcAAAAAAAAAAAA=")
+
+[node name="tiles2" parent="." unique_id=1748078532 instance=ExtResource("3_fg7pm")]
+tile_map_data = PackedByteArray("AAD+////AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAD+//7/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAD+//3/AAAAAAAAAAD+/wIAAAAAAAAAAAD///3/AAAAAAAAAAD//wIAAAAAAAAAAAAAAP3/AAAAAAAAAAAAAAIAAAAAAAAAAAABAP3/AAAAAAAAAAABAAIAAAAAAAAAAAD+/wAAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAA=")
+
+[node name="spike" parent="." unique_id=1060600472 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, 160)
+rotation = 1.5707964
+
+[node name="spike2" parent="." unique_id=760295978 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, 96)
+rotation = 1.5707964
+
+[node name="spike3" parent="." unique_id=2147375803 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, 32)
+rotation = 1.5707964
+
+[node name="spike7" parent="." unique_id=1454942464 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, -32)
+rotation = 1.5707964
+
+[node name="spike8" parent="." unique_id=1249063909 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, -96)
+rotation = 1.5707964
+
+[node name="spike9" parent="." unique_id=765609775 instance=ExtResource("4_1iu33")]
+position = Vector2(96, -96)
+rotation = -1.5707964
+
+[node name="spike12" parent="." unique_id=2117639466 instance=ExtResource("4_1iu33")]
+position = Vector2(96, -160)
+rotation = -1.5707964
+
+[node name="spike13" parent="." unique_id=362008225 instance=ExtResource("4_1iu33")]
+position = Vector2(96, -224)
+rotation = -1.5707964
+
+[node name="spike10" parent="." unique_id=178204455 instance=ExtResource("4_1iu33")]
+position = Vector2(-96, -160)
+
+[node name="spike11" parent="." unique_id=411124687 instance=ExtResource("4_1iu33")]
+position = Vector2(-32, 160)
+
+[node name="spike4" parent="." unique_id=1308524047 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, -160)
+rotation = 1.5707964
+
+[node name="spike5" parent="." unique_id=653648104 instance=ExtResource("4_1iu33")]
+position = Vector2(-224, -224)
+rotation = 1.5707964

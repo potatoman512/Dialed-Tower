@@ -26,12 +26,23 @@ position = Vector2(128, 128)
 [node name="spike2" parent="." unique_id=2054106748 instance=ExtResource("5_5a2m6")]
 position = Vector2(224, 160)
 
+[node name="spike7" parent="." unique_id=718727358 instance=ExtResource("5_5a2m6")]
+position = Vector2(288, 160)
+
 [node name="spike5" parent="." unique_id=559720520 instance=ExtResource("5_5a2m6")]
 position = Vector2(-160, 288)
 rotation = 1.5707964
 
 [node name="spike6" parent="." unique_id=861757530 instance=ExtResource("5_5a2m6")]
 position = Vector2(-160, 352)
+rotation = 1.5707964
+
+[node name="spike8" parent="." unique_id=554157681 instance=ExtResource("5_5a2m6")]
+position = Vector2(96, 288)
+rotation = 1.5707964
+
+[node name="spike9" parent="." unique_id=1288056837 instance=ExtResource("5_5a2m6")]
+position = Vector2(96, 352)
 rotation = 1.5707964
 
 [node name="spike3" parent="." unique_id=103896004 instance=ExtResource("5_5a2m6")]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://u5ciy76jyox6"]
+
+[node name="Node2D" type="Node2D" unique_id=1698864862]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=617604866]
+
+[node name="bg" type="ColorRect" parent="." unique_id=186021993]
+z_index = -100
+offset_left = -416.0
+offset_top = -312.0
+offset_right = 416.0
+offset_bottom = 312.0
+color = Color(0, 0, 0, 1)

@@ -6,7 +6,7 @@ var lives = 3
 
 var currentfloor = 1
 
-var floordiff = randi_range(1,8)
+var floordiff = randi_range(1,10)
 
 var paused = false
 

@@ -14,16 +14,16 @@ func _ready():
 	globals.finishedfloor.connect(finished)
 
 func _process(delta):
-	treasure.text = str("Treasure: ",round(temptreasure))
-	temptreasure = lerp(temptreasure,globals.treasure,0.1)
-	position = lerp(position, target.position + Vector2(target.velocity.x*0.5,target.velocity.y*0.25), 0.05)
+	treasure.text = str("Treasure: ",int(round(temptreasure)))
+	temptreasure = lerp(float(temptreasure),float(globals.treasure),0.1)
+	position = lerp(position, target.position + Vector2(target.velocity.x*0.5,target.velocity.y*0.3), 0.05)
 	offset = Vector2(randf_range(-1,1),randf_range(-1,1))*shake
 	shake *= 0.89
 	if finish:
 		fg.position.x = lerp(fg.position.x,-416.0,0.05)
 		fg.endlevel = true
 	if viewtreasure:
-		treasure.position.y = lerp(treasure.position.y, 160.0,0.1)
+		treasure.position.y = lerp(treasure.position.y, 120.0,0.1)
 	else:
 		treasure.position.y = lerp(treasure.position.y, 250.0,0.1)
 
@@ -37,8 +37,30 @@ func finished():
 	await get_tree().create_timer(1.0).timeout
 	match globals.floordiff:
 		1:
-			pass
-	await get_tree().create_timer(3.0).timeout
+			globals.treasure += 50
+		2:
+			globals.treasure += 100
+		3:
+			globals.treasure += 150
+		4:
+			globals.treasure += 200
+		5:
+			globals.treasure += 300
+		6:
+			globals.treasure += 500
+		7:
+			globals.treasure += 700
+		8:
+			globals.treasure += 900
+		9:
+			globals.treasure += 1200
+		10:
+			globals.treasure += 1500
+		11:
+			globals.treasure += 2000
+	await get_tree().create_timer(2.0).timeout
+	viewtreasure = false
+	await get_tree().create_timer(1.0).timeout
 	globals.currentfloor += 1
 	globals.floordiff = randi_range(1,8)
 	
