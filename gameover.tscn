@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://u5ciy76jyox6"]
 
+[ext_resource type="Texture2D" uid="uid://dh8p6da7pp72o" path="res://gameovertower.png" id="1_4nh4k"]
+[ext_resource type="Script" uid="uid://dth1c5pox4d50" path="res://gameovermanager.gd" id="1_eeur3"]
+[ext_resource type="FontFile" uid="uid://pld04sovwgow" path="res://Comic Sans MS.ttf" id="3_kctv7"]
+[ext_resource type="Texture2D" uid="uid://b7k8fj01dpqfn" path="res://menubutton.png" id="4_2nw6q"]
+[ext_resource type="Texture2D" uid="uid://b3qmmvhjxwx8k" path="res://menubutton2.png" id="5_w3x71"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2nw6q"]
+font = ExtResource("3_kctv7")
+font_size = 60
+
 [node name="Node2D" type="Node2D" unique_id=1698864862]
+script = ExtResource("1_eeur3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=617604866]
 
@@ -11,3 +22,51 @@ offset_top = -312.0
 offset_right = 416.0
 offset_bottom = 312.0
 color = Color(0, 0, 0, 1)
+
+[node name="gameover" type="Sprite2D" parent="." unique_id=742020038]
+position = Vector2(0, -408)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("1_4nh4k")
+
+[node name="floor" type="Label" parent="." unique_id=726400498]
+z_index = 21
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = 344.0
+offset_right = 190.0
+offset_bottom = 429.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Died at floor "
+label_settings = SubResource("LabelSettings_2nw6q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="treasure" type="Label" parent="." unique_id=179272413]
+z_index = 21
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -209.0
+offset_top = 344.0
+offset_right = 209.0
+offset_bottom = 429.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Got _ treasure"
+label_settings = SubResource("LabelSettings_2nw6q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="button" type="TextureButton" parent="." unique_id=799696647]
+offset_left = -392.0
+offset_top = 320.0
+offset_right = 208.0
+offset_bottom = 720.0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("4_2nw6q")
+texture_pressed = ExtResource("5_w3x71")
+
+[connection signal="pressed" from="button" to="." method="_on_button_pressed"]
