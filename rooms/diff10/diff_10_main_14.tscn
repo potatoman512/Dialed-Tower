@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bnrx6f64k1lsx" path="res://bricktiles.tscn" id="2_o86p2"]
 [ext_resource type="PackedScene" uid="uid://bgnwmo5j1nbww" path="res://backbricktiles.tscn" id="3_hwvwg"]
 [ext_resource type="PackedScene" uid="uid://clk8ny47e3due" path="res://spike.tscn" id="4_ltmor"]
+[ext_resource type="PackedScene" uid="uid://2ug4d7bkxcvn" path="res://spikefloat.tscn" id="5_kpa5e"]
 
 [node name="diff1-start1" type="Node2D" unique_id=1829890077]
 script = ExtResource("1_qi4q2")
@@ -67,3 +68,45 @@ rotation = 1.5707964
 
 [node name="spike5" parent="." unique_id=1827788063 instance=ExtResource("4_ltmor")]
 position = Vector2(-288, 96)
+
+[node name="spike14" parent="." unique_id=1323087838 instance=ExtResource("5_kpa5e")]
+position = Vector2(-608, 288)
+
+[node name="spike15" parent="." unique_id=1101041231 instance=ExtResource("5_kpa5e")]
+position = Vector2(-544, 320)
+
+[node name="spike16" parent="." unique_id=855260861 instance=ExtResource("5_kpa5e")]
+position = Vector2(-480, 288)
+
+[node name="spike17" parent="." unique_id=390107197 instance=ExtResource("5_kpa5e")]
+position = Vector2(-416, 320)
+
+[node name="spike18" parent="." unique_id=1284312822 instance=ExtResource("5_kpa5e")]
+position = Vector2(-352, 288)
+
+[node name="spike19" parent="." unique_id=622638619 instance=ExtResource("5_kpa5e")]
+position = Vector2(-288, 320)
+
+[node name="spike20" parent="." unique_id=1801149743 instance=ExtResource("5_kpa5e")]
+position = Vector2(-224, 288)
+
+[node name="spike21" parent="." unique_id=53310229 instance=ExtResource("5_kpa5e")]
+position = Vector2(-160, 320)
+
+[node name="spike22" parent="." unique_id=1663378327 instance=ExtResource("5_kpa5e")]
+position = Vector2(-96, 288)
+
+[node name="spike23" parent="." unique_id=482580818 instance=ExtResource("5_kpa5e")]
+position = Vector2(-32, 320)
+
+[node name="spike24" parent="." unique_id=940456246 instance=ExtResource("5_kpa5e")]
+position = Vector2(32, 288)
+
+[node name="spike25" parent="." unique_id=585880967 instance=ExtResource("5_kpa5e")]
+position = Vector2(96, 320)
+
+[node name="spike26" parent="." unique_id=1102064242 instance=ExtResource("5_kpa5e")]
+position = Vector2(160, 288)
+
+[node name="spike27" parent="." unique_id=1751777100 instance=ExtResource("5_kpa5e")]
+position = Vector2(224, 320)

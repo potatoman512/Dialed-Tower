@@ -27,6 +27,14 @@ rotation = -1.5707964
 position = Vector2(224, 416)
 rotation = -1.5707964
 
+[node name="spike19" parent="." unique_id=86228932 instance=ExtResource("4_l6hwq")]
+position = Vector2(-96, 480)
+rotation = -1.5707964
+
+[node name="spike20" parent="." unique_id=648152790 instance=ExtResource("4_l6hwq")]
+position = Vector2(-96, 416)
+rotation = -1.5707964
+
 [node name="spike3" parent="." unique_id=1945195207 instance=ExtResource("4_l6hwq")]
 position = Vector2(224, 352)
 rotation = -1.5707964
