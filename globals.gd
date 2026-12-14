@@ -2,11 +2,11 @@ extends Node
 
 var treasure = 0
 
-var lives = 3
+var lives = 5
 
 var currentfloor = 1
 
-var floordiff = randi_range(1,10)
+var floordiff = randi_range(1,11)
 
 var paused = false
 

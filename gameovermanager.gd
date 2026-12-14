@@ -13,6 +13,10 @@ var exit = false
 func _ready():
 	floor.text = str("Died at floor ",globals.currentfloor)
 	treasure.text = str("Collected ",globals.treasure," treasure")
+	globals.currentfloor = 1
+	globals.treasure = 0
+	globals.floordiff = randi_range(1,11)
+	globals.lives = 5
 
 func _process(delta):
 	timer += delta

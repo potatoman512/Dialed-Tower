@@ -355,14 +355,34 @@ func get_scenes(diff):
 		roomamount = randi_range(7,9)
 	if diff == 11:
 		startscenes = [
-			
+			preload("res://rooms/diff11/start/diff_11_start_1.tscn"),
+			preload("res://rooms/diff11/start/diff_11_start_2.tscn"),
+			preload("res://rooms/diff11/start/diff_11_start_3.tscn"),
+			preload("res://rooms/diff11/start/diff_11_start_4.tscn")
 		]
 		
 		mainscenes = [
-			
+			preload("res://rooms/diff11/diff_11_main_1.tscn"),
+			preload("res://rooms/diff11/diff_11_main_2.tscn"),
+			preload("res://rooms/diff11/diff_11_main_3.tscn"),
+			preload("res://rooms/diff11/diff_11_main_4.tscn"),
+			preload("res://rooms/diff11/diff_11_main_5.tscn"),
+			preload("res://rooms/diff11/diff_11_main_6.tscn"),
+			preload("res://rooms/diff11/diff_11_main_7.tscn"),
+			preload("res://rooms/diff11/diff_11_main_8.tscn"),
+			preload("res://rooms/diff11/diff_11_main_9.tscn"),
+			preload("res://rooms/diff11/diff_11_main_10.tscn"),
+			preload("res://rooms/diff11/diff_11_main_11.tscn"),
+			preload("res://rooms/diff11/diff_11_main_12.tscn"),
+			preload("res://rooms/diff11/diff_11_main_13.tscn"),
+			preload("res://rooms/diff11/diff_11_main_14.tscn"),
+			preload("res://rooms/diff11/diff_11_main_15.tscn"),
 		]
 		
 		endscenes = [
-			
+			preload("res://rooms/diff11/end/diff_11_end_1.tscn"),
+			preload("res://rooms/diff11/end/diff_11_end_2.tscn"),
+			preload("res://rooms/diff11/end/diff_11_end_3.tscn"),
+			preload("res://rooms/diff11/end/diff_11_end_4.tscn")
 		]
-		roomamount = randi_range(9,11)
+		roomamount = randi_range(5,7)

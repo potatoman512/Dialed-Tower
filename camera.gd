@@ -62,6 +62,6 @@ func finished():
 	viewtreasure = false
 	await get_tree().create_timer(1.0).timeout
 	globals.currentfloor += 1
-	globals.floordiff = randi_range(1,8)
+	globals.floordiff = randi_range(1,11)
 	
 	get_tree().change_scene_to_packed(reloadscene)
